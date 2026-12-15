@@ -1,0 +1,16 @@
+===================================================================
+TUGAS UAS PEMROGRAMAN MOBILE (HMP) - GASAL 2026/2027
+===================================================================
+
+TAUTAN REPOSITORY GIT:
+https://github.com/AcediaArmagedon/SIMOBILE
+
+INFORMASI MAHASISWA:
+NRP: 160422147
+Nama Kelompok: Kelompok Apriyanto
+Aplikasi: SIMOBILE v2.0 - Kasir Multi-Cabang Toko Makmur Jaya (Ionic Angular PWA)
+
+Catatan:
+- Repository berisi seluruh source code aplikasi SIMOBILE (UTS + 8 Fitur UAS) beserta Backend REST API (backend/server.js & backend/php/).
+- Riwayat pengerjaan (commit history) terekam pada branch main.
+- Petunjuk instalasi, konfigurasi backend/API, dan daftar fitur lengkap tertera pada file README.md.
