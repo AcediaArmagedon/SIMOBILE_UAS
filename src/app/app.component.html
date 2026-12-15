@@ -1,0 +1,171 @@
+<ion-app>
+
+  <!-- Ketentuan #7 Soal UAS: PWA Splash Screen -->
+  <div *ngIf="showSplashScreen" style="position: fixed; inset: 0; z-index: 99999; background: linear-gradient(145deg, #1b5e20 0%, #2e7d32 60%, #f57f17 100%); color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center;">
+    <div style="width: 96px; height: 96px; border-radius: 24px; background: rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center; margin-bottom: 18px; box-shadow: 0 8px 24px rgba(0,0,0,0.25); border: 2px solid rgba(255,255,255,0.5);">
+      <ion-icon name="storefront" style="font-size: 52px; color: #fff;"></ion-icon>
+    </div>
+    <h1 style="margin: 0; font-size: 28px; font-weight: 800; letter-spacing: 1px;">SIMOBILE</h1>
+    <p style="margin: 6px 0 24px; font-size: 14px; opacity: 0.9;">Sistem Kasir &amp; Inventori Multi-Cabang<br><strong>Toko Makmur Jaya - Bu Marni</strong></p>
+    <ion-spinner name="crescent" color="light" style="width: 36px; height: 36px;"></ion-spinner>
+    <span style="margin-top: 12px; font-size: 12px; opacity: 0.8;">Memuat REST API &amp; Cache IndexedDB...</span>
+  </div>
+
+  <!-- Ketentuan #7 Soal UAS: Halaman Fallback Sederhana saat Offline Total -->
+  <div *ngIf="!showSplashScreen && showOfflineFallbackPage" style="position: fixed; inset: 0; z-index: 99990; background: var(--ion-background-color, #ffffff); color: var(--ion-text-color, #222); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px; text-align: center;">
+    <div style="width: 88px; height: 88px; border-radius: 50%; background: rgba(245, 127, 23, 0.15); display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
+      <ion-icon name="cloud-offline-outline" color="warning" style="font-size: 48px;"></ion-icon>
+    </div>
+    <h2 style="margin: 0 0 8px; font-size: 22px; font-weight: 800; color: var(--ion-color-primary);">Anda Sedang Offline</h2>
+    <p style="margin: 0 0 24px; font-size: 14px; opacity: 0.78; max-width: 360px; line-height: 1.5;">
+      Koneksi internet atau server saat ini terputus. Tenang, aplikasi <strong>SIMOBILE Bu Marni</strong> tetap dapat digunakan untuk melihat katalog produk terakhir yang tersimpan di <strong>IndexedDB</strong>.
+    </p>
+    <ion-button expand="block" color="primary" (click)="lanjutKeModeOfflineCache()" style="width: 100%; max-width: 320px; --border-radius: 12px; font-weight: 700; margin-bottom: 10px;">
+      <ion-icon name="server-outline" slot="start"></ion-icon>
+      Buka Katalog Offline (IndexedDB)
+    </ion-button>
+    <ion-button expand="block" fill="outline" color="medium" (click)="cobaHubungkanUlang()" style="width: 100%; max-width: 320px; --border-radius: 12px;">
+      <ion-icon name="refresh-outline" slot="start"></ion-icon>
+      Coba Hubungkan Ulang ke Server
+    </ion-button>
+  </div>
+
+  <!-- Side Drawer Menu -->
+  <ion-menu contentId="main-content" menuId="side-menu">
+    <ion-header>
+      <ion-toolbar color="primary">
+        <ion-title>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <ion-icon name="storefront-outline"></ion-icon>
+            <span>Toko Makmur Jaya</span>
+          </div>
+        </ion-title>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="ion-padding-vertical">
+      <div class="user-profile-summary" style="padding: 16px; border-bottom: 1px solid var(--ion-color-step-150, #eee); margin-bottom: 8px;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <ion-avatar style="width: 48px; height: 48px; background: var(--ion-color-secondary); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 20px;">
+            BM
+          </ion-avatar>
+          <div>
+            <h3 style="margin: 0; font-size: 16px; font-weight: 600;">Bu Marni</h3>
+            <p style="margin: 2px 0 0; font-size: 12px; opacity: 0.7;">Pemilik Toko Kasir SIMOBILE</p>
+            <ion-badge [color]="produkService.isOfflineMode ? 'warning' : 'success'" style="margin-top: 4px; font-size: 10px;">
+              {{ produkService.isOfflineMode ? 'Mode Offline (IndexedDB)' : 'Online (REST API)' }}
+            </ion-badge>
+          </div>
+        </div>
+      </div>
+
+      <ion-list lines="none">
+        <ion-menu-toggle autoHide="false">
+          <ion-item routerLink="/dashboard" routerDirection="root">
+            <ion-icon name="grid-outline" slot="start" color="primary"></ion-icon>
+            <ion-label>Dashboard</ion-label>
+          </ion-item>
+
+          <ion-item routerLink="/produk" routerDirection="root">
+            <ion-icon name="cube-outline" slot="start" color="primary"></ion-icon>
+            <ion-label>Katalog Produk</ion-label>
+          </ion-item>
+
+          <ion-item routerLink="/keranjang" routerDirection="root">
+            <ion-icon name="cart-outline" slot="start" color="primary"></ion-icon>
+            <ion-label>Keranjang Belanja</ion-label>
+            <ion-badge *ngIf="totalItemsKeranjang > 0" color="danger" slot="end">{{ totalItemsKeranjang }}</ion-badge>
+          </ion-item>
+
+          <ion-item routerLink="/transaksi" routerDirection="root">
+            <ion-icon name="receipt-outline" slot="start" color="primary"></ion-icon>
+            <ion-label>Riwayat Transaksi</ion-label>
+          </ion-item>
+
+          <ion-item routerLink="/cabang" routerDirection="root">
+            <ion-icon name="map-outline" slot="start" color="primary"></ion-icon>
+            <ion-label>Peta Cabang Toko</ion-label>
+          </ion-item>
+
+          <ion-item routerLink="/profil" routerDirection="root">
+            <ion-icon name="person-outline" slot="start" color="primary"></ion-icon>
+            <ion-label>Profil &amp; Pengaturan</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+      </ion-list>
+
+      <ion-list-header style="margin-top: 16px;">
+        <ion-label style="font-size: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px;">Pengaturan &amp; Mode Offline</ion-label>
+      </ion-list-header>
+
+      <ion-list lines="none">
+        <ion-item>
+          <ion-icon name="moon-outline" slot="start" color="warning"></ion-icon>
+          <ion-label>Mode Gelap (Dark Mode)</ion-label>
+          <ion-toggle slot="end" [checked]="isDarkMode" (ionChange)="toggleDarkMode($event)"></ion-toggle>
+        </ion-item>
+
+        <ion-item>
+          <ion-icon name="cloud-offline-outline" slot="start" color="danger"></ion-icon>
+          <ion-label>
+            <h3>Simulasi Mode Offline</h3>
+            <p style="font-size: 11px;">Uji cache IndexedDB &amp; auto-sync</p>
+          </ion-label>
+          <ion-toggle slot="end" [checked]="produkService.isSimulatedOffline" (ionChange)="toggleSimulatedOffline($event)"></ion-toggle>
+        </ion-item>
+
+        <ion-menu-toggle autoHide="false">
+          <ion-item button (click)="bukaHalamanFallbackOffline()">
+            <ion-icon name="alert-circle-outline" slot="start" color="medium"></ion-icon>
+            <ion-label>Lihat Halaman Fallback Offline</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+      </ion-list>
+    </ion-content>
+
+    <ion-footer class="ion-padding" style="border-top: 1px solid var(--ion-color-step-150, #eee); text-align: center; font-size: 11px; opacity: 0.6;">
+      SIMOBILE v2.0.0 (UAS PWA) &bull; Toko Makmur Jaya
+    </ion-footer>
+  </ion-menu>
+
+  <!-- Main Tabs Navigation -->
+  <ion-tabs id="main-content">
+
+    <ion-tab-bar slot="bottom">
+
+      <ion-tab-button tab="dashboard" href="/dashboard">
+        <ion-icon name="grid-outline"></ion-icon>
+        <ion-label>Dashboard</ion-label>
+      </ion-tab-button>
+
+      <ion-tab-button tab="produk" href="/produk">
+        <ion-icon name="cube-outline"></ion-icon>
+        <ion-label>Produk</ion-label>
+      </ion-tab-button>
+
+      <ion-tab-button tab="keranjang" href="/keranjang">
+        <ion-icon name="cart-outline"></ion-icon>
+        <ion-label>Keranjang</ion-label>
+        <ion-badge *ngIf="totalItemsKeranjang > 0" color="danger">{{ totalItemsKeranjang }}</ion-badge>
+      </ion-tab-button>
+
+      <ion-tab-button tab="transaksi" href="/transaksi">
+        <ion-icon name="receipt-outline"></ion-icon>
+        <ion-label>Transaksi</ion-label>
+      </ion-tab-button>
+
+      <ion-tab-button tab="cabang" href="/cabang">
+        <ion-icon name="map-outline"></ion-icon>
+        <ion-label>Cabang</ion-label>
+      </ion-tab-button>
+
+      <ion-tab-button tab="profil" href="/profil">
+        <ion-icon name="person-outline"></ion-icon>
+        <ion-label>Profil</ion-label>
+      </ion-tab-button>
+
+    </ion-tab-bar>
+
+  </ion-tabs>
+
+</ion-app>

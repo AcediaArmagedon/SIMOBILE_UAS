@@ -1,0 +1,105 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Profil &amp; Pengaturan</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- User & Store Profile Header Card -->
+  <div style="text-align: center; padding: 24px 16px; background: linear-gradient(135deg, var(--ion-color-primary) 0%, var(--ion-color-tertiary) 100%); color: white; border-radius: 16px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.12);">
+    <div style="width: 72px; height: 72px; border-radius: 50%; background: var(--ion-color-secondary); color: white; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800; margin: 0 auto 12px auto; box-shadow: 0 4px 10px rgba(0,0,0,0.2); border: 3px solid rgba(255,255,255,0.8);">
+      BM
+    </div>
+    <h2 style="margin: 0; font-size: 20px; font-weight: 800;">Bu Marni</h2>
+    <p style="margin: 4px 0 0; font-size: 13px; opacity: 0.85;">Pemilik Toko Kelontong "Toko Makmur Jaya" (3 Cabang)</p>
+    <ion-chip color="warning" style="margin-top: 10px; font-size: 11px; font-weight: 700;">
+      <ion-icon name="checkmark-circle"></ion-icon>
+      <ion-label>PWA Offline-First + IndexedDB + REST API</ion-label>
+    </ion-chip>
+  </div>
+
+  <!-- Pengaturan Tampilan & Preferensi LocalStorage (Ketentuan #4 Soal UAS) -->
+  <ion-list-header style="padding-left: 4px;">
+    <ion-label style="font-size: 14px; font-weight: 700; text-transform: uppercase; color: var(--ion-color-primary);">
+      Preferensi Pengguna (LocalStorage)
+    </ion-label>
+  </ion-list-header>
+
+  <ion-card style="margin: 0 0 20px 0; border-radius: 14px; border: 1px solid var(--ion-color-step-150, #eee); box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+    <ion-list lines="full">
+      <ion-item>
+        <ion-icon name="moon-outline" slot="start" color="warning" style="font-size: 22px;"></ion-icon>
+        <ion-label>
+          <h2 style="font-size: 15px; font-weight: 600;">Mode Gelap (Dark Mode)</h2>
+          <p style="font-size: 12px; opacity: 0.7;">Tersimpan permanen di LocalStorage</p>
+        </ion-label>
+        <ion-toggle slot="end" [checked]="isDarkMode" (ionChange)="toggleDarkMode($event)"></ion-toggle>
+      </ion-item>
+
+      <ion-item>
+        <ion-icon name="storefront-outline" slot="start" color="primary" style="font-size: 22px;"></ion-icon>
+        <ion-select
+          label="Cabang Kasir Aktif"
+          labelPlacement="stacked"
+          [(ngModel)]="selectedCabangId"
+          (ionChange)="onCabangChange()"
+        >
+          <ion-select-option *ngFor="let c of cabangList" [value]="c.id">{{ c.nama }}</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-icon name="cloud-offline-outline" slot="start" color="danger" style="font-size: 22px;"></ion-icon>
+        <ion-label>
+          <h2 style="font-size: 15px; font-weight: 600;">Simulasi Mode Offline</h2>
+          <p style="font-size: 12px; opacity: 0.7;">Uji baca produk dari IndexedDB &amp; auto-sync saat online</p>
+        </ion-label>
+        <ion-toggle slot="end" [checked]="produkService.isSimulatedOffline" (ionChange)="toggleOfflineSim($event)"></ion-toggle>
+      </ion-item>
+    </ion-list>
+  </ion-card>
+
+  <!-- Informasi Toko & Pengembang -->
+  <ion-list-header style="padding-left: 4px;">
+    <ion-label style="font-size: 14px; font-weight: 700; text-transform: uppercase; color: var(--ion-color-primary);">
+      Tentang Aplikasi &amp; Pengembang
+    </ion-label>
+  </ion-list-header>
+
+  <ion-card style="margin: 0 0 20px 0; border-radius: 14px; border: 1px solid var(--ion-color-step-150, #eee); box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+    <ion-list lines="full">
+
+      <ion-item>
+        <ion-icon name="storefront-outline" slot="start" color="primary"></ion-icon>
+        <ion-label>
+          <h3 style="font-size: 13px; opacity: 0.7;">Nama Usaha</h3>
+          <p style="font-size: 15px; font-weight: 700; color: var(--ion-color-step-900, #111);">Toko Makmur Jaya (Pusat Rungkut, Gubeng, Wonokromo)</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item>
+        <ion-icon name="code-slash-outline" slot="start" color="secondary"></ion-icon>
+        <ion-label>
+          <h3 style="font-size: 13px; opacity: 0.7;">Teknologi Proyek UAS</h3>
+          <p style="font-size: 14px; font-weight: 600; color: var(--ion-color-step-900, #111);">Ionic 9 Angular + REST API + Dexie IndexedDB + Capacitor Camera + Leaflet + PWA</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-icon name="git-branch-outline" slot="start" color="success"></ion-icon>
+        <ion-label>
+          <h3 style="font-size: 13px; opacity: 0.7;">Repository GitHub</h3>
+          <p style="font-size: 12px; font-weight: 600; word-break: break-all; color: var(--ion-color-primary);">
+            https://github.com/AcediaArmagedon/SIMOBILE
+          </p>
+        </ion-label>
+      </ion-item>
+
+    </ion-list>
+  </ion-card>
+
+</ion-content>

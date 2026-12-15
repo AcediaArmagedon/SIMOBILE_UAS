@@ -1,0 +1,184 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/produk"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ isEditMode ? 'Edit Produk' : 'Tambah Produk Baru' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Loading Indicator saat menyimpan ke API -->
+  <div *ngIf="isSubmitting" style="display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px; margin-bottom: 14px; border-radius: 12px; background: var(--ion-color-step-100, #f0f4f0);">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+    <span style="font-size: 13px; font-weight: 600;">Menyimpan data produk ke REST API Server...</span>
+  </div>
+
+  <!-- Pesan Error API -->
+  <div *ngIf="apiErrorMessage" style="padding: 12px 14px; margin-bottom: 14px; border-radius: 12px; background: rgba(211, 47, 47, 0.12); border-left: 4px solid var(--ion-color-danger); color: var(--ion-color-danger); font-size: 13px; font-weight: 600;">
+    {{ apiErrorMessage }}
+  </div>
+
+  <form [formGroup]="produkForm" (ngSubmit)="simpanProduk()">
+
+    <ion-card style="margin: 0 0 20px 0; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+      <ion-card-header>
+        <ion-card-title style="font-size: 16px; font-weight: 700;">
+          Informasi Dasar &amp; Foto Produk
+        </ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <!-- Nama Produk -->
+        <ion-item lines="full">
+          <ion-label position="stacked" style="font-weight: 600; font-size: 14px;">Nama Produk *</ion-label>
+          <ion-input
+            formControlName="nama"
+            placeholder="Contoh: Beras Pandan Wangi 5kg"
+            type="text"
+          ></ion-input>
+        </ion-item>
+        <div *ngIf="f['nama'].invalid && (f['nama'].dirty || f['nama'].touched)" style="padding: 4px 16px; color: var(--ion-color-danger); font-size: 12px; font-weight: 500;">
+          <span *ngIf="f['nama'].errors?.['required']">&bull; Nama produk wajib diisi!</span>
+          <span *ngIf="f['nama'].errors?.['minlength']">&bull; Nama produk minimal 3 karakter!</span>
+        </div>
+
+        <!-- Kategori Produk -->
+        <ion-item lines="full" style="margin-top: 12px;">
+          <ion-label position="stacked" style="font-weight: 600; font-size: 14px;">Kategori *</ion-label>
+          <ion-select formControlName="kategori" placeholder="Pilih Kategori">
+            <ion-select-option *ngFor="let kat of kategoriList" [value]="kat">{{ kat }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <!-- Week 10 Slide 23: Pilihan Sumber Foto (URL atau Camera) -->
+        <ion-item lines="full" style="margin-top: 12px;">
+          <ion-label position="stacked" style="font-weight: 600; font-size: 14px;">Sumber Foto Produk (Week 10 Camera API)</ion-label>
+          <ion-radio-group [(ngModel)]="imageType" [ngModelOptions]="{standalone: true}" style="display: flex; gap: 20px; padding: 8px 0;">
+            <ion-radio value="URL" justify="start" labelPlacement="end">URL Gambar</ion-radio>
+            <ion-radio value="Camera" justify="start" labelPlacement="end">Kamera Perangkat</ion-radio>
+          </ion-radio-group>
+        </ion-item>
+
+        <!-- Opsi 1: Input URL Foto -->
+        <div *ngIf="imageType === 'URL'">
+          <ion-item lines="full" style="margin-top: 8px;">
+            <ion-label position="stacked" style="font-weight: 600; font-size: 14px;">URL Foto Produk (Opsional)</ion-label>
+            <ion-input
+              formControlName="foto"
+              placeholder="https://... (Kosongkan untuk foto default)"
+              type="url"
+            ></ion-input>
+          </ion-item>
+          <div *ngIf="f['foto'].value" style="margin-top: 10px; text-align: center;">
+            <ion-img [src]="f['foto'].value" style="max-height: 160px; border-radius: 10px; overflow: hidden; margin: 0 auto;"></ion-img>
+          </div>
+        </div>
+
+        <!-- Opsi 2: Ambil Foto dari Kamera (Capacitor Camera API - Week 10 Slide 23-24) -->
+        <div *ngIf="imageType === 'Camera'" style="padding: 12px 4px;">
+          <ion-button expand="block" color="secondary" type="button" (click)="captureImage()" style="--border-radius: 10px; font-weight: 700;">
+            <ion-icon name="camera-outline" slot="start"></ion-icon>
+            Capture Image (Kamera Kasir)
+          </ion-button>
+
+          <!-- Penanganan Error Jika Pengguna Menolak Izin Kamera (Ketentuan #5 Soal UAS) -->
+          <div *ngIf="cameraErrorMessage" style="margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: rgba(211, 47, 47, 0.12); border-left: 4px solid var(--ion-color-danger); color: var(--ion-color-danger); font-size: 12px; font-weight: 600; line-height: 1.4;">
+            <ion-icon name="warning-outline" style="vertical-align: middle; font-size: 16px; margin-right: 4px;"></ion-icon>
+            {{ cameraErrorMessage }}
+          </div>
+
+          <div *ngIf="base64" style="margin-top: 12px; text-align: center;">
+            <p style="font-size: 12px; font-weight: 600; color: var(--ion-color-success); margin: 0 0 6px;">Hasil Foto Kamera:</p>
+            <ion-img [src]="base64" style="max-height: 180px; border-radius: 12px; overflow: hidden; margin: 0 auto; border: 2px solid var(--ion-color-primary);"></ion-img>
+          </div>
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card style="margin: 0 0 20px 0; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+      <ion-card-header>
+        <ion-card-title style="font-size: 16px; font-weight: 700;">
+          Harga &amp; Stok Warung
+        </ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <!-- Harga Beli -->
+        <ion-item lines="full">
+          <ion-label position="stacked" style="font-weight: 600; font-size: 14px;">Harga Beli / Modal (Rp) *</ion-label>
+          <ion-input
+            formControlName="hargaBeli"
+            placeholder="Contoh: 15000"
+            type="number"
+            min="1"
+          ></ion-input>
+        </ion-item>
+        <div *ngIf="f['hargaBeli'].invalid && (f['hargaBeli'].dirty || f['hargaBeli'].touched)" style="padding: 4px 16px; color: var(--ion-color-danger); font-size: 12px; font-weight: 500;">
+          <span *ngIf="f['hargaBeli'].errors?.['required']">&bull; Harga beli wajib diisi!</span>
+          <span *ngIf="f['hargaBeli'].errors?.['min']">&bull; Harga beli harus berupa angka lebih dari 0!</span>
+        </div>
+
+        <!-- Harga Jual -->
+        <ion-item lines="full" style="margin-top: 12px;">
+          <ion-label position="stacked" style="font-weight: 600; font-size: 14px;">Harga Jual / Kasir (Rp) *</ion-label>
+          <ion-input
+            formControlName="hargaJual"
+            placeholder="Contoh: 18000"
+            type="number"
+            min="1"
+          ></ion-input>
+        </ion-item>
+        <div *ngIf="f['hargaJual'].invalid && (f['hargaJual'].dirty || f['hargaJual'].touched)" style="padding: 4px 16px; color: var(--ion-color-danger); font-size: 12px; font-weight: 500;">
+          <span *ngIf="f['hargaJual'].errors?.['required']">&bull; Harga jual wajib diisi!</span>
+          <span *ngIf="f['hargaJual'].errors?.['min']">&bull; Harga jual harus berupa angka lebih dari 0!</span>
+        </div>
+
+        <!-- Stok Barang -->
+        <ion-item lines="full" style="margin-top: 12px;">
+          <ion-label position="stacked" style="font-weight: 600; font-size: 14px;">Stok Barang Tersedia *</ion-label>
+          <ion-input
+            formControlName="stok"
+            placeholder="Contoh: 10"
+            type="number"
+            min="0"
+          ></ion-input>
+        </ion-item>
+        <div *ngIf="f['stok'].invalid && (f['stok'].dirty || f['stok'].touched)" style="padding: 4px 16px; color: var(--ion-color-danger); font-size: 12px; font-weight: 500;">
+          <span *ngIf="f['stok'].errors?.['required']">&bull; Stok wajib diisi!</span>
+          <span *ngIf="f['stok'].errors?.['min']">&bull; Stok tidak boleh negatif!</span>
+        </div>
+
+        <!-- Deskripsi Barang -->
+        <ion-item lines="full" style="margin-top: 12px;">
+          <ion-label position="stacked" style="font-weight: 600; font-size: 14px;">Deskripsi Singkat (Opsional)</ion-label>
+          <ion-textarea
+            formControlName="deskripsi"
+            placeholder="Keterangan tambahan barang..."
+            rows="3"
+          ></ion-textarea>
+        </ion-item>
+
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Form Submit Button -->
+    <ion-button
+      type="submit"
+      expand="block"
+      size="large"
+      color="primary"
+      [disabled]="isSubmitting"
+      style="--border-radius: 14px; font-weight: 700; margin-top: 24px;"
+    >
+      <ion-icon [name]="isEditMode ? 'checkmark-circle-outline' : 'add-circle-outline'" slot="start"></ion-icon>
+      {{ isEditMode ? 'Simpan Perubahan ke Server' : 'Tambah Produk ke Server' }}
+    </ion-button>
+
+  </form>
+
+</ion-content>
