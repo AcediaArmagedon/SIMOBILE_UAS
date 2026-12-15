@@ -7,7 +7,7 @@
 
 Aplikasi kasir berbasis Progressive Web App (**PWA**) **SIMOBILE** untuk operasional multi-cabang **"Toko Makmur Jaya"** milik Bu Marni. Proyek ini melanjutkan aplikasi UTS dengan mengintegrasikan **REST API Backend**, **Nested JSON**, **CRUD Produk ke Server**, **Local Storage Persistence**, **Capacitor Camera API**, **IndexedDB (Dexie.js) Offline Cache & Auto-Sync**, **PWA (Manifest, Service Worker, Splash Screen, Offline Fallback)**, serta **Peta Interaktif Cabang dengan Leaflet**.
 
-- **Tautan Repository Git**: [https://github.com/AcediaArmagedon/SIMOBILE](https://github.com/AcediaArmagedon/SIMOBILE)
+- **Tautan Repository Git**: https://github.com/AcediaArmagedon/SIMOBILE_UAS.git
 - **Nama Kelompok**: `Kelompok Apriyanto`
 
 ---
