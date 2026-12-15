@@ -1,0 +1,228 @@
+{
+  "produk": [
+    {
+      "id": 1,
+      "nama": "Beras Pandan Wangi 5kg",
+      "kategori": "Sembako",
+      "hargaBeli": 65000,
+      "hargaJual": 75000,
+      "stok": 15,
+      "foto": "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&auto=format&fit=crop",
+      "deskripsi": "Beras aromatik rasa pulen dan wangi kualitas super dari petani lokal."
+    },
+    {
+      "id": 2,
+      "nama": "Minyak Goreng Bimoli 2L",
+      "kategori": "Sembako",
+      "hargaBeli": 32000,
+      "hargaJual": 38000,
+      "stok": 8,
+      "foto": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&auto=format&fit=crop",
+      "deskripsi": "Minyak goreng kelapa sawit ganda penyaringan murni berkualitas."
+    },
+    {
+      "id": 3,
+      "nama": "Gula Pasir Gulaku 1kg",
+      "kategori": "Sembako",
+      "hargaBeli": 14000,
+      "hargaJual": 17500,
+      "stok": 0,
+      "foto": "",
+      "deskripsi": "Gula pasir kristal putih murni higienis tanpa pemutih buatan."
+    },
+    {
+      "id": 4,
+      "nama": "Teh Celup SariWangi 25s",
+      "kategori": "Minuman",
+      "hargaBeli": 6000,
+      "hargaJual": 8500,
+      "stok": 25,
+      "foto": "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=400&auto=format&fit=crop",
+      "deskripsi": "Teh hitam pilihan nusantara dengan aroma khas menyegarkan."
+    },
+    {
+      "id": 5,
+      "nama": "Kopi Kapal Api Royale 165g",
+      "kategori": "Minuman",
+      "hargaBeli": 11000,
+      "hargaJual": 14000,
+      "stok": 12,
+      "foto": "",
+      "deskripsi": "Kopi bubuk murni racikan spesial dengan aroma tajam nikmat."
+    },
+    {
+      "id": 6,
+      "nama": "Indomie Goreng Spesial 85g",
+      "kategori": "Makanan Ringan",
+      "hargaBeli": 2700,
+      "hargaJual": 3500,
+      "stok": 50,
+      "foto": "https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=400&auto=format&fit=crop",
+      "deskripsi": "Mie instan goreng lezat dan praktis kesukaan masyarakat Indonesia."
+    },
+    {
+      "id": 7,
+      "nama": "Biskuit Khong Guan 1600g",
+      "kategori": "Makanan Ringan",
+      "hargaBeli": 85000,
+      "hargaJual": 98000,
+      "stok": 3,
+      "foto": "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400&auto=format&fit=crop",
+      "deskripsi": "Aneka biskuit renyah dalam kaleng merah ikonik untuk keluarga."
+    },
+    {
+      "id": 8,
+      "nama": "Kecap Manis Bango 520ml",
+      "kategori": "Bumbu Dapur",
+      "hargaBeli": 21000,
+      "hargaJual": 25500,
+      "stok": 0,
+      "foto": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=400&auto=format&fit=crop",
+      "deskripsi": "Kecap manis gurih kental terbuat dari kedelai hitam berkualitas."
+    },
+    {
+      "id": 9,
+      "nama": "Garam Dapur Cap Kapal 250g",
+      "kategori": "Bumbu Dapur",
+      "hargaBeli": 2000,
+      "hargaJual": 3000,
+      "stok": 40,
+      "foto": "",
+      "deskripsi": "Garam konsumsi beryodium murni penambah gurih masakan."
+    },
+    {
+      "id": 10,
+      "nama": "Sabun Cuci Piring Mama Lemon 780ml",
+      "kategori": "Kebersihan",
+      "hargaBeli": 13500,
+      "hargaJual": 16500,
+      "stok": 10,
+      "foto": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&auto=format&fit=crop",
+      "deskripsi": "Cairan pencuci piring ekstrak jeruk nipis hilangkan lemak membandel."
+    },
+    {
+      "id": 11,
+      "nama": "Detergen Rinso Anti Noda 770g",
+      "kategori": "Kebersihan",
+      "hargaBeli": 19000,
+      "hargaJual": 23000,
+      "stok": 14,
+      "foto": "https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?w=400&auto=format&fit=crop",
+      "deskripsi": "Detergen bubuk formula ampuh hilangkan noda sekali kucek."
+    },
+    {
+      "id": 12,
+      "nama": "Susu UHT Ultra Milk Cokelat 1L",
+      "kategori": "Minuman",
+      "hargaBeli": 16000,
+      "hargaJual": 19500,
+      "stok": 18,
+      "foto": "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=400&auto=format&fit=crop",
+      "deskripsi": "Susu sapi segar steril rasa cokelat kaya kalsium dan nutrisi."
+    }
+  ],
+  "transaksi": [
+    {
+      "id": "TRX-20261128-001",
+      "tanggal": "2026-11-28T08:15:00.000Z",
+      "pelanggan": {
+        "nama": "Ibu Siti Aminah",
+        "telepon": "081234567890",
+        "alamat": "Jl. Rungkut Asri Timur No. 14, Surabaya"
+      },
+      "cabang": {
+        "id": 1,
+        "nama": "Toko Makmur Jaya - Cabang Pusat (Rungkut)",
+        "alamat": "Jl. Raya Kalirungkut No. 58, Surabaya"
+      },
+      "items": [
+        {
+          "produkId": 1,
+          "namaProduk": "Beras Pandan Wangi 5kg",
+          "hargaBeli": 65000,
+          "hargaJual": 75000,
+          "jumlah": 2,
+          "subtotal": 150000
+        },
+        {
+          "produkId": 6,
+          "namaProduk": "Indomie Goreng Spesial 85g",
+          "hargaBeli": 2700,
+          "hargaJual": 3500,
+          "jumlah": 10,
+          "subtotal": 35000
+        }
+      ],
+      "totalHarga": 185000,
+      "totalKeuntungan": 28000,
+      "metodePembayaran": "Tunai"
+    },
+    {
+      "id": "TRX-20261128-002",
+      "tanggal": "2026-11-28T09:40:00.000Z",
+      "pelanggan": {
+        "nama": "Bapak Hendra Wijaya",
+        "telepon": "085712349876",
+        "alamat": "Jl. Dharmawangsa Indah No. 22, Surabaya"
+      },
+      "cabang": {
+        "id": 2,
+        "nama": "Toko Makmur Jaya - Cabang 2 (Gubeng)",
+        "alamat": "Jl. Dharmawangsa No. 112, Gubeng, Surabaya"
+      },
+      "items": [
+        {
+          "produkId": 2,
+          "namaProduk": "Minyak Goreng Bimoli 2L",
+          "hargaBeli": 32000,
+          "hargaJual": 38000,
+          "jumlah": 1,
+          "subtotal": 38000
+        },
+        {
+          "produkId": 12,
+          "namaProduk": "Susu UHT Ultra Milk Cokelat 1L",
+          "hargaBeli": 16000,
+          "hargaJual": 19500,
+          "jumlah": 2,
+          "subtotal": 39000
+        }
+      ],
+      "totalHarga": 77000,
+      "totalKeuntungan": 13000,
+      "metodePembayaran": "QRIS"
+    }
+  ],
+  "cabang": [
+    {
+      "id": 1,
+      "nama": "Toko Makmur Jaya - Cabang Pusat (Rungkut)",
+      "alamat": "Jl. Raya Kalirungkut No. 58, Kali Rungkut, Surabaya",
+      "jamOperasional": "07.00 - 21.00 WIB (Setiap Hari)",
+      "telepon": "031-8701234",
+      "kepalaCabang": "Bu Marni",
+      "lat": -7.3204,
+      "lon": 112.7675
+    },
+    {
+      "id": 2,
+      "nama": "Toko Makmur Jaya - Cabang 2 (Gubeng)",
+      "alamat": "Jl. Dharmawangsa No. 112, Airlangga, Gubeng, Surabaya",
+      "jamOperasional": "07.30 - 21.30 WIB (Setiap Hari)",
+      "telepon": "031-5023456",
+      "kepalaCabang": "Mas Budi Santoso",
+      "lat": -7.2741,
+      "lon": 112.7589
+    },
+    {
+      "id": 3,
+      "nama": "Toko Makmur Jaya - Cabang 3 (Wonokromo)",
+      "alamat": "Jl. Raya Darmo No. 45, Wonokromo, Surabaya",
+      "jamOperasional": "08.00 - 22.00 WIB (Setiap Hari)",
+      "telepon": "031-5678901",
+      "kepalaCabang": "Mbak Rina Kartika",
+      "lat": -7.2916,
+      "lon": 112.7382
+    }
+  ]
+}
