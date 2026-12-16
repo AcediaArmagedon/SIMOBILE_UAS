@@ -6,7 +6,6 @@ TAUTAN REPOSITORY GIT:
 https://github.com/AcediaArmagedon/SIMOBILE_UAS.git
 
 INFORMASI MAHASISWA:
-NRP: 160422147
 Nama Kelompok: Kelompok Aprianto
 Aplikasi: SIMOBILE v2.0 - Kasir Multi-Cabang Toko Makmur Jaya (Ionic Angular PWA)
 
